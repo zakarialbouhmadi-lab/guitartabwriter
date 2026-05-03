@@ -1,0 +1,26 @@
+# Processing / Java outputs
+/out/
+/bin/
+build/
+applet/
+
+# Application exports (when you export for Windows/Linux/macOS)
+application.windows32/
+application.windows64/
+application.linux32/
+application.linux64/
+application.macosx/
+
+# IDE specific
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# If you use VS Code for Processing
+.vscode/
+
+# Python artifacts (from your merge script)
+__pycache__/
+*.py[cod]
+*$py.class
