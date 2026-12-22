@@ -99,7 +99,14 @@ class Neck {
       noStroke();
       for (int i = 0; i < selectedChord.chord.length; i++) {
         int fret = selectedChord.chord[i];
-        if (fret != -1) { 
+        if (fret == -2) {
+          // Muted string: an x in the open-string column
+          textAlign(CENTER, CENTER);
+          textSize(36);
+          fill(C_BTN_TEXT);
+          text("x", x + (df / 2), y + (i * ds) + (ds / 2) - 5);
+          fill(C_HIGHLIGHT);
+        } else if (fret != -1) { 
            float fx = x + (fret * df) + (df / 2);
            float fy = y + (i * ds) + (ds / 2);
            ellipse(fx, fy, 25, 25);
@@ -141,18 +148,21 @@ class Neck {
   }
   
   // Puts the hovered note into selectedChord. Called from mouseClicked(),
-  // only when the neck is hovered.
-  void onClick() {
+  // only when the neck is hovered. mute = true (right click) mutes the string,
+  // whatever the fret.
+  void onClick(boolean mute) {
+    int value = mute ? -2 : hoveredFret;
     // Single-note mode: start from an empty chord, so only one note is kept
     if (!selectMultiple)
       selectedChord = new Chord();
 
     
-    // Clicking a selected note removes it; otherwise it is set (one fret per string)
-    if (selectedChord.chord[hoveredString] == hoveredFret)
+    // Clicking a selected note (or muting a muted string) removes it;
+    // otherwise it is set (one value per string)
+    if (selectedChord.chord[hoveredString] == value)
         selectedChord.chord[hoveredString] = -1;
     else { 
-      selectedChord.chord[hoveredString] = hoveredFret;
+      selectedChord.chord[hoveredString] = value;
     }
   }
 }

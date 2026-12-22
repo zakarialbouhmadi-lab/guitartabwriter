@@ -4,7 +4,7 @@
  *
  * Values stored in chord[string]:
  *   -1      string not played (shown as "---")
- *   -2      muted string (shown as "x--"); the GUI has no way to set this yet
+ *   -2      muted string (shown as "x--"), set by right-clicking the string on the neck
  *   0       open string
  *   1..24   fret number
  *
