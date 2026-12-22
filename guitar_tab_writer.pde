@@ -94,39 +94,46 @@ void initializeUI() {
       buttonAdd.isEnabled = active;
       buttonUpdate.isEnabled = active;
       if(active)
-        neck.selectedChord=new Chord(tab.getHighlightedChord());
+        loadHighlightedChord();
     }
   });
   
   // REMOVE: deletes the highlighted column, then loads the newly highlighted one onto the neck.
-  buttonRemove.setListener(new ClickListener() { void onButtonClick(Button b) { tab.remove(); if(!tab.chords.isEmpty()) neck.selectedChord=new Chord(tab.getHighlightedChord());} });
+  buttonRemove.setListener(new ClickListener() { void onButtonClick(Button b) { tab.remove(); loadHighlightedChord(); } });
   // > : highlights the next column, and syncs the neck and the P.MUTE toggle with it.
   buttonRight.setListener(new ClickListener() { void onButtonClick(Button b) { 
         if(!tab.selectRight())
           return;
-        neck.selectedChord=new Chord(tab.getHighlightedChord());
-        togglePalmMute.isActive = tab.getHighlightedChord().palmMute;
+        loadHighlightedChord();
    }});
   // < : same as above, for the previous column.
   buttonLeft.setListener(new ClickListener() { void onButtonClick(Button b) { 
         if(!tab.selectLeft())
           return;
-        neck.selectedChord=new Chord(tab.getHighlightedChord());
-        togglePalmMute.isActive = tab.getHighlightedChord().palmMute;
+        loadHighlightedChord();
    }});
   // CLEAR: empties the chord being built on the neck (the tab is not changed).
   buttonClear.setListener(new ClickListener() { void onButtonClick(Button b) { neck.selectedChord = new Chord(); } });
   // ADD: inserts the neck's chord after the highlighted column.
   buttonAdd.setListener(new ClickListener() { void onButtonClick(Button b) { tab.add(neck.selectedChord.chord, togglePalmMute.isActive); } });
   // SPACE: inserts an empty column after the highlighted one.
-  buttonSpace.setListener(new ClickListener() { void onButtonClick(Button b) { tab.addSpace(); neck.selectedChord=new Chord(tab.getHighlightedChord()); } });
+  buttonSpace.setListener(new ClickListener() { void onButtonClick(Button b) { tab.addSpace(); loadHighlightedChord(); } });
    // UPDATE: replaces the highlighted column with the neck's chord.
    buttonUpdate.setListener(new ClickListener() { 
      void onButtonClick(Button b) {
-       tab.updateSelected(neck.selectedChord.chord); //<>//
+       tab.updateSelected(neck.selectedChord.chord, togglePalmMute.isActive); //<>//
      }     
     });
      
+}
+
+// Loads the highlighted column onto the neck and sets the P.MUTE toggle to match it.
+// If the tab is empty, the neck and the toggle are left as they are.
+void loadHighlightedChord() {
+  if (tab.chords.isEmpty())
+    return;
+  neck.selectedChord = tab.getHighlightedChord();
+  togglePalmMute.isActive = neck.selectedChord.palmMute;
 }
 
 // Main loop, runs every frame: refresh hover states, then draw everything.

@@ -134,9 +134,10 @@ class Neck {
       if (selectMultiple) this.selectedChord = new Chord();
   }
 
-  // true if the mouse is over the board
+  // true if the mouse is over the board. The right and bottom edges are excluded (<, not <=):
+  // they would give a fret or string that does not exist.
   boolean isHovered() {
-    return mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
+    return mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h;
   }
   
   // Puts the hovered note into selectedChord. Called from mouseClicked(),

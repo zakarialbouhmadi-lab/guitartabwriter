@@ -50,9 +50,13 @@ class Tablature {  //<>//
   }
   
   // Replaces the highlighted column: inserts the new chord before the old one,
-  // then removes the old one.
-  void updateSelected(int[] chord){
-    chords.add(highlightedChord, new Chord(chord));
+  // then removes the old one. Does nothing if the tab is empty.
+  void updateSelected(int[] chord, boolean palmMute){
+    if (chords.isEmpty())
+      return;
+    Chord c = new Chord(chord);
+    c.palmMute = palmMute;
+    chords.add(highlightedChord, c);
     chords.remove(highlightedChord+1);
   }
   
