@@ -1,21 +1,31 @@
+/*
+ * Small home-made GUI toolkit: ClickListener, Button and ToggleSwitch.
+ */
+
+// Action to run when a button is clicked. Implemented in initializeUI().
 interface ClickListener {
   void onButtonClick(Button b);
 }
 
+// Simple rectangular push button.
 class Button {
   float x, y, w, h;
   String label;
+  // A disabled button is grey and ignores clicks.
   boolean isHovered = false, isEnabled = true;
+  // The action to run on click; nothing happens if none is set
   ClickListener listener;
 
   Button(float x, float y, float w, float h, String label) {
     this.x = x; this.y = y; this.w = w; this.h = h; this.label = label;
   }
 
+  // Sets the action to run on click.
   void setListener(ClickListener l) {
     this.listener = l;
   }
 
+  // Refreshes the hover state. Called every frame.
   void update() {
     isHovered = mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
   }
@@ -36,6 +46,8 @@ class Button {
     text(label, x + w/2, y + h/2);
   }
 
+  // Runs the action if the mouse is on the button. Returns true if the click was used,
+  // so that mouseClicked() can stop looking.
   boolean checkClick() {
     if (isEnabled && isHovered && listener != null) {
       listener.onButtonClick(this);
@@ -45,6 +57,8 @@ class Button {
   }
 }
 
+// On/off switch. Works like a Button, but remembers its state in isActive.
+// Used for CHORDS and P.MUTE.
 class ToggleSwitch extends Button {
   boolean isActive = false;
 
@@ -89,6 +103,7 @@ class ToggleSwitch extends Button {
    
   }
 
+  // Flips the state first, then runs the action, so the listener sees the new isActive.
   @Override
   boolean checkClick() {
     if (isEnabled && isHovered) {
